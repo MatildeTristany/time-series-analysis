@@ -1,0 +1,78 @@
+> #AUGMENTED DICKEY FULLER TEST (test for stationarity)
+> #fur
+> adf.test(y1$time.series[,3])
+
+	Augmented Dickey-Fuller Test
+
+data:  y1$time.series[, 3]
+Dickey-Fuller = -13.909, Lag order = 21, p-value = 0.01
+alternative hypothesis: stationary
+
+Warning message:
+In adf.test(y1$time.series[, 3]) : p-value smaller than printed p-value
+> #hor
+> adf.test(y2$time.series[,3])
+
+	Augmented Dickey-Fuller Test
+
+data:  y2$time.series[, 3]
+Dickey-Fuller = -16.528, Lag order = 21, p-value = 0.01
+alternative hypothesis: stationary
+
+Warning message:
+In adf.test(y2$time.series[, 3]) : p-value smaller than printed p-value
+> #ola
+> adf.test(y3$time.series[,3])
+
+	Augmented Dickey-Fuller Test
+
+data:  y3$time.series[, 3]
+Dickey-Fuller = -13.859, Lag order = 21, p-value = 0.01
+alternative hypothesis: stationary
+
+Warning message:
+In adf.test(y3$time.series[, 3]) : p-value smaller than printed p-value
+> #sto
+> adf.test(y4$time.series[,3])
+
+	Augmented Dickey-Fuller Test
+
+data:  y4$time.series[, 3]
+Dickey-Fuller = -13.603, Lag order = 21, p-value = 0.01
+alternative hypothesis: stationary
+
+Warning message:
+In adf.test(y4$time.series[, 3]) : p-value smaller than printed p-value
+> #ged
+> adf.test(y5$time.series[,3])
+
+	Augmented Dickey-Fuller Test
+
+data:  y5$time.series[, 3]
+Dickey-Fuller = -17.53, Lag order = 21, p-value = 0.01
+alternative hypothesis: stationary
+
+Warning message:
+In adf.test(y5$time.series[, 3]) : p-value smaller than printed p-value
+> #kun
+> adf.test(y6$time.series[,3])
+
+	Augmented Dickey-Fuller Test
+
+data:  y6$time.series[, 3]
+Dickey-Fuller = -14.532, Lag order = 21, p-value = 0.01
+alternative hypothesis: stationary
+
+Warning message:
+In adf.test(y6$time.series[, 3]) : p-value smaller than printed p-value
+> #rat
+> adf.test(y7$time.series[,3])
+
+	Augmented Dickey-Fuller Test
+
+data:  y7$time.series[, 3]
+Dickey-Fuller = -13.643, Lag order = 21, p-value = 0.01
+alternative hypothesis: stationary
+
+Warning message:
+In adf.test(y7$time.series[, 3]) : p-value smaller than printed p-value

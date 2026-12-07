@@ -1,0 +1,86 @@
+> #DIAGNÓSTICO (lag=ln(n) is recomended and ln(9862)=9.2 
+> #so we chose lag=10)
+> #all values should be contained in +-(2/sqrt(9862))
+---------------------------------------------------------------------------------
+> #fur
+> tsdisplay(residuals(ARMA_fur_2))
+> checkresiduals(ARMA_fur_2)
+
+	Ljung-Box test
+
+data:  Residuals from ARIMA(2,0,2) with non-zero mean
+Q* = 831.5, df = 725.5, p-value = 0.003737
+
+Model df: 5.   Total lags used: 730.5
+
+----------------------------------------------------------------------------------
+> #hor
+> tsdisplay(residuals(ARMA_hor_2))
+> checkresiduals(ARMA_hor_2)
+
+	Ljung-Box test
+
+data:  Residuals from ARIMA(3,0,2) with non-zero mean
+Q* = 786.23, df = 724.5, p-value = 0.05535
+
+Model df: 6.   Total lags used: 730.5
+
+-----------------------------------------------------------------------------------
+> #ola
+> tsdisplay(residuals(ARMA_ola_2))
+> checkresiduals(ARMA_ola_2)
+
+	Ljung-Box test
+
+data:  Residuals from ARIMA(3,0,0) with non-zero mean
+Q* = 797.82, df = 726.5, p-value = 0.03359
+
+Model df: 4.   Total lags used: 730.5
+
+------------------------------------------------------------------------------------------
+> #sto
+> tsdisplay(residuals(ARMA_sto_2))
+> checkresiduals(ARMA_sto_2)
+
+	Ljung-Box test
+
+data:  Residuals from ARIMA(4,0,3) with non-zero mean
+Q* = 720.62, df = 722.5, p-value = 0.5127
+
+Model df: 8.   Total lags used: 730.5
+
+------------------------------------------------------------------------------------------
+> #ged
+> tsdisplay(residuals(ARMA_ged_2))
+> checkresiduals(ARMA_ged_2)
+
+	Ljung-Box test
+
+data:  Residuals from ARIMA(2,0,3) with non-zero mean
+Q* = 776.13, df = 724.5, p-value = 0.08965
+
+Model df: 6.   Total lags used: 730.5
+
+-----------------------------------------------------------------------------------------------
+> #kun
+> tsdisplay(residuals(ARMA_kun_2))
+> checkresiduals(ARMA_kun_2)
+
+	Ljung-Box test
+
+data:  Residuals from ARIMA(2,0,2) with non-zero mean
+Q* = 851.74, df = 725.5, p-value = 0.000798
+
+Model df: 5.   Total lags used: 730.5
+
+-----------------------------------------------------------------------------------------------
+> #rat
+> tsdisplay(residuals(ARMA_rat_2))
+> checkresiduals(ARMA_rat_2)
+
+	Ljung-Box test
+
+data:  Residuals from ARIMA(3,0,2) with non-zero mean
+Q* = 818.5, df = 724.5, p-value = 0.008486
+
+Model df: 6.   Total lags used: 730.5

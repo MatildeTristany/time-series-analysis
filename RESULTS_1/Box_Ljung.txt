@@ -1,0 +1,77 @@
+> #DIAGNÓSTICO
+> #fur
+> tsdisplay(residuals(ARMA_fur_2))
+> qqPlot(residuals(ARMA_fur_2)) #test if residuals are normally distributed
+[1] 2899 5102
+> Box.test(residuals(ARMA_fur_2),lag=10,fitdf=4,type="Ljung")
+
+	Box-Ljung test
+
+data:  residuals(ARMA_fur_2)
+X-squared = 8.7966, df = 6, p-value = 0.1853
+
+> #hor
+> tsdisplay(residuals(ARMA_hor_2))
+> qqPlot(residuals(ARMA_hor_2))
+[1] 1446 7700
+> Box.test(residuals(ARMA_hor_2),lag=10,fitdf=5,type="Ljung")
+
+	Box-Ljung test
+
+data:  residuals(ARMA_hor_2)
+X-squared = 6.8926, df = 5, p-value = 0.2287
+
+> #ola
+> tsdisplay(residuals(ARMA_ola_2))
+> qqPlot(residuals(ARMA_ola_2))
+[1] 6165 6676
+> Box.test(residuals(ARMA_ola_2),lag=10,fitdf=3,type="Ljung")
+
+	Box-Ljung test
+
+data:  residuals(ARMA_ola_2)
+X-squared = 12.907, df = 7, p-value = 0.07441
+
+> #sto
+> tsdisplay(residuals(ARMA_sto_2))
+> qqPlot(residuals(ARMA_sto_2))
+[1] 7644 8392
+> Box.test(residuals(ARMA_sto_2),lag=10,fitdf=7,type="Ljung")
+
+	Box-Ljung test
+
+data:  residuals(ARMA_sto_2)
+X-squared = 10.514, df = 3, p-value = 0.01466
+
+> #ged
+> tsdisplay(residuals(ARMA_ged_2))
+> qqPlot(residuals(ARMA_ged_2))
+[1] 8390 8454
+> Box.test(residuals(ARMA_ged_2),lag=10,fitdf=5,type="Ljung")
+
+	Box-Ljung test
+
+data:  residuals(ARMA_ged_2)
+X-squared = 4.3155, df = 5, p-value = 0.5049
+
+> #kun
+> tsdisplay(residuals(ARMA_kun_2))
+> qqPlot(residuals(ARMA_kun_2))
+[1] 8356 1480
+> Box.test(residuals(ARMA_kun_2),lag=10,fitdf=4,type="Ljung")
+
+	Box-Ljung test
+
+data:  residuals(ARMA_kun_2)
+X-squared = 8.7892, df = 6, p-value = 0.1858
+
+> #rat
+> tsdisplay(residuals(ARMA_rat_2))
+> qqPlot(residuals(ARMA_rat_2))
+[1] 4749 2948
+> Box.test(residuals(ARMA_rat_2),lag=10,fitdf=5,type="Ljung")
+
+	Box-Ljung test
+
+data:  residuals(ARMA_rat_2)
+X-squared = 5.1409, df = 5, p-value = 0.3989

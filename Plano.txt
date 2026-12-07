@@ -1,0 +1,25 @@
+INTRODUÇAO:
+Falar dos dados que temos e poroque são relevantes.
+
+METODOLOGIA 1aPARTE E 2aPARTE:
+1-Análise de dados
+2-Fit SARIMA
+3-Previsão
+4-Log returns calcular
+5-Fit GARCH
+
+ANÁLISE DE DASDOS:
+1-STL
+2-ACF, PACF
+3-Transformações
+
+1aPARTE:
+1-Resultados do Autoarima (estimação dos parâmetros, AICc, AIC, BIC)
+2-Diferenças
+3-Ajuste manual
+4-Análise de resíduos
+5-Previsão para 4 períodos de tempo à frente com confiança de 95% 
+
+2aPARTE:
+1-Calcular a série temporal dos log returns
+2-Ajuste do Garch à série de log returns

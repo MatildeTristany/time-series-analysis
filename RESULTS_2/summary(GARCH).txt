@@ -1,0 +1,241 @@
+﻿> summary(garchFit(~garch(1,1), logreturn))
+
+Series Initialization:
+ ARMA Model:                arma
+ Formula Mean:              ~ arma(0, 0)
+ GARCH Model:               garch
+ Formula Variance:          ~ garch(1, 1)
+ ARMA Order:                0 0
+ Max ARMA Order:            0
+ GARCH Order:               1 1
+ Max GARCH Order:           1
+ Maximum Order:             1
+ Conditional Dist:          norm
+ h.start:                   2
+ llh.start:                 1
+ Length of Series:          756
+ Recursion Init:            mci
+ Series Scale:              0.009338767
+
+Parameter Initialization:
+ Initial Parameters:          $params
+ Limits of Transformations:   $U, $V
+ Which Parameters are Fixed?  $includes
+ Parameter Matrix:
+                     U           V     params includes
+    mu     -0.52956711   0.5295671 0.05295671     TRUE
+    omega   0.00000100 100.0000000 0.10000000     TRUE
+    alpha1  0.00000001   1.0000000 0.10000000     TRUE
+    gamma1 -0.99999999   1.0000000 0.10000000    FALSE
+    beta1   0.00000001   1.0000000 0.80000000     TRUE
+    delta   0.00000000   2.0000000 2.00000000    FALSE
+    skew    0.10000000  10.0000000 1.00000000    FALSE
+    shape   1.00000000  10.0000000 4.00000000    FALSE
+ Index List of Parameters to be Optimized:
+    mu  omega alpha1  beta1 
+     1      2      3      5 
+ Persistence:                  0.9 
+
+
+--- START OF TRACE ---
+Selected Algorithm: nlminb 
+
+R coded nlminb Solver: 
+
+  0:     1007.0230: 0.0529567 0.100000 0.100000 0.800000
+  1:     1006.9754: 0.0529623 0.0819362 0.0991039 0.787678
+  2:     1004.7285: 0.0529645 0.0882981 0.106268 0.792963
+  3:     1004.0651: 0.0529746 0.0839915 0.116324 0.792801
+  4:     1003.9474: 0.0529806 0.0809015 0.118333 0.790872
+  5:     1003.8720: 0.0529923 0.0827102 0.122062 0.791180
+  6:     1003.7131: 0.0530423 0.0838221 0.124803 0.783458
+  7:     1003.5230: 0.0531671 0.0913786 0.133099 0.771392
+  8:     1003.3417: 0.0537763 0.102909 0.141621 0.743636
+  9:     1003.1889: 0.0555158 0.105599 0.146200 0.742570
+ 10:     1003.0324: 0.0590226 0.0994354 0.147491 0.745456
+ 11:     1002.7082: 0.0762275 0.123193 0.163892 0.700030
+ 12:     1002.5230: 0.0936402 0.114331 0.168065 0.715363
+ 13:     1002.4246: 0.0843041 0.125439 0.190532 0.683738
+ 14:     1002.4085: 0.0869745 0.121816 0.184213 0.692617
+ 15:     1002.4084: 0.0868911 0.121592 0.183831 0.693033
+ 16:     1002.4084: 0.0868544 0.121553 0.183801 0.693079
+ 17:     1002.4084: 0.0868556 0.121554 0.183805 0.693074
+
+Final Estimate of the Negative LLH:
+ LLH:  -2530.819    norm LLH:  -3.347644 
+          mu        omega       alpha1        beta1 
+8.111241e-04 1.060103e-05 1.838049e-01 6.930745e-01 
+
+R-optimhess Difference Approximated Hessian Matrix:
+                  mu         omega        alpha1         beta1
+mu     -12777900.817 -4.141537e+07      5034.770     -8846.616
+omega  -41415372.616 -1.116451e+12 -38472468.172 -67038815.754
+alpha1      5034.770 -3.847247e+07     -2992.812     -3252.425
+beta1      -8846.616 -6.703882e+07     -3252.425     -4752.982
+attr(,"time")
+Time difference of 0.01595592 secs
+
+--- END OF TRACE ---
+
+
+Time to Estimate Parameters:
+ Time difference of 0.1833911 secs
+
+Title:
+ GARCH Modelling 
+
+Call:
+ garchFit(formula = ~garch(1, 1), data = logreturn) 
+
+Mean and Variance Equation:
+ data ~ garch(1, 1)
+<environment: 0x000000001bf31e30>
+ [data = logreturn]
+
+Conditional Distribution:
+ norm 
+
+Coefficient(s):
+        mu       omega      alpha1       beta1  
+8.1112e-04  1.0601e-05  1.8380e-01  6.9307e-01  
+
+Std. Errors:
+ based on Hessian 
+
+Error Analysis:
+        Estimate  Std. Error  t value Pr(>|t|)    
+mu     8.111e-04   2.859e-04    2.837 0.004548 ** 
+omega  1.060e-05   3.217e-06    3.295 0.000984 ***
+alpha1 1.838e-01   4.824e-02    3.810 0.000139 ***
+beta1  6.931e-01   7.312e-02    9.479  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Log Likelihood:
+ 2530.819    normalized:  3.347644 
+
+Description:
+ Mon Jun 18 12:01:27 2018 by user: matil 
+
+
+Standardised Residuals Tests:
+                                Statistic p-Value     
+ Jarque-Bera Test   R    Chi^2  197.4268  0           
+ Shapiro-Wilk Test  R    W      0.9642894 1.273679e-12
+ Ljung-Box Test     R    Q(10)  11.05401  0.3533253   
+ Ljung-Box Test     R    Q(15)  18.49049  0.237757    
+ Ljung-Box Test     R    Q(20)  23.53736  0.2631851   
+ Ljung-Box Test     R^2  Q(10)  4.393155  0.9278733   
+ Ljung-Box Test     R^2  Q(15)  8.082426  0.9204356   
+ Ljung-Box Test     R^2  Q(20)  15.05505  0.7732491   
+ LM Arch Test       R    TR^2   5.576638  0.9359038   
+
+Information Criterion Statistics:
+      AIC       BIC       SIC      HQIC 
+-6.684706 -6.660219 -6.684762 -6.675274 
+----------------------------------------------------------------------------------------------------------------
+
+> summary(garchFit(~garch(2,1), logreturn))
+
+Standardised Residuals Tests:
+                                Statistic p-Value     
+ Jarque-Bera Test   R    Chi^2  198.8218  0           
+ Shapiro-Wilk Test  R    W      0.9641748 1.204306e-12
+ Ljung-Box Test     R    Q(10)  11.01784  0.3561301   
+ Ljung-Box Test     R    Q(15)  18.47364  0.2385838   
+ Ljung-Box Test     R    Q(20)  23.52371  0.2638163   
+ Ljung-Box Test     R^2  Q(10)  4.414824  0.9266996   
+ Ljung-Box Test     R^2  Q(15)  8.100243  0.9197009   
+ Ljung-Box Test     R^2  Q(20)  14.96316  0.7785115   
+ LM Arch Test       R    TR^2   5.593115  0.9351895   
+
+Information Criterion Statistics:
+      AIC       BIC       SIC      HQIC 
+-6.681538 -6.650929 -6.681625 -6.669748 
+
+----------------------------------------------------------------------------------------------------------------
+
+>summary(garchFit(~garch(1,2),logreturn))
+
+Standardised Residuals Tests:
+                                Statistic p-Value    
+ Jarque-Bera Test   R    Chi^2  174.6012  0          
+ Shapiro-Wilk Test  R    W      0.9670847 5.18909e-12
+ Ljung-Box Test     R    Q(10)  11.37539  0.3290293  
+ Ljung-Box Test     R    Q(15)  18.10422  0.2572258  
+ Ljung-Box Test     R    Q(20)  23.49531  0.2651329  
+ Ljung-Box Test     R^2  Q(10)  3.2043    0.976199   
+ Ljung-Box Test     R^2  Q(15)  7.339622  0.9475313  
+ Ljung-Box Test     R^2  Q(20)  13.99103  0.8309502  
+ LM Arch Test       R    TR^2   4.227142  0.97898    
+
+Information Criterion Statistics:
+      AIC       BIC       SIC      HQIC 
+-6.689317 -6.658708 -6.689403 -6.677527 
+
+-----------------------------------------------------------------------------------------------------------------
+
+>summary(garchFit(~garch(1,0),logreturn))
+
+Standardised Residuals Tests:
+                                Statistic p-Value     
+ Jarque-Bera Test   R    Chi^2  239.4136  0           
+ Shapiro-Wilk Test  R    W      0.9595926 1.405831e-13
+ Ljung-Box Test     R    Q(10)  11.84976  0.2952375   
+ Ljung-Box Test     R    Q(15)  16.59163  0.3438567   
+ Ljung-Box Test     R    Q(20)  23.11356  0.2832532   
+ Ljung-Box Test     R^2  Q(10)  62.76015  1.08465e-09 
+ Ljung-Box Test     R^2  Q(15)  69.54654  5.379522e-09
+ Ljung-Box Test     R^2  Q(20)  95.72263  7.28162e-12 
+ LM Arch Test       R    TR^2   56.89185  8.267602e-08
+
+Information Criterion Statistics:
+      AIC       BIC       SIC      HQIC 
+-6.596981 -6.578616 -6.597012 -6.589907 
+
+----------------------------------------------------------------------------------------------------------------
+
+>summary(garchFit(~garch(2,2),logreturn))
+
+Standardised Residuals Tests:
+                                Statistic p-Value    
+ Jarque-Bera Test   R    Chi^2  174.6013  0          
+ Shapiro-Wilk Test  R    W      0.9670847 5.18903e-12
+ Ljung-Box Test     R    Q(10)  11.37538  0.3290298  
+ Ljung-Box Test     R    Q(15)  18.10422  0.2572259  
+ Ljung-Box Test     R    Q(20)  23.49531  0.2651331  
+ Ljung-Box Test     R^2  Q(10)  3.204294  0.9761992  
+ Ljung-Box Test     R^2  Q(15)  7.339615  0.9475315  
+ Ljung-Box Test     R^2  Q(20)  13.99102  0.8309507  
+ LM Arch Test       R    TR^2   4.227138  0.9789801  
+
+Information Criterion Statistics:
+      AIC       BIC       SIC      HQIC 
+-6.686671 -6.649941 -6.686796 -6.672523 
+
+
+
+
+
+
+
+----------------------------------------------------------------------------------------------------------------
+
+
+> Box.test(logreturn,lag=7,type='Ljung')
+
+	Box-Ljung test
+
+data:  logreturn
+X-squared = 2.4774, df = 7, p-value = 0.9288
+
+
+----------------------------------------------------------------------------------------------------------------
+
+> var=(logreturn-mean(logreturn))^2 #standardized squared residuals of logreturns
+> Box.test(var,lag=7,type='Ljung')
+
+	Box-Ljung test
+
+data:  var
+X-squared = 199.53, df = 7, p-value < 2.2e-16

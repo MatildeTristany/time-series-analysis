@@ -1,0 +1,415 @@
+>#FIT DE MODELOS ARIMA COM AUTOARIMA
+________________________________________________________________________________________________
+> #fur
+> ARMA_fur_1=auto.arima(serie[,1]) #série original
+> arimaorder(ARMA_fur_1)
+[1] 2 0 2
+> summary(ARMA_fur_1)
+Series: serie[, 1] 
+ARIMA(2,0,2) with zero mean 
+
+Coefficients:
+         ar1      ar2      ma1      ma2
+      1.2269  -0.2539  -0.3825  -0.2612
+s.e.  0.0327   0.0304   0.0319   0.0124
+
+sigma^2 estimated as 14278:  log likelihood=-61164.74
+AIC=122339.5   AICc=122339.5   BIC=122375.5
+
+Training set error measures:
+                   ME     RMSE      MAE      MPE     MAPE     MASE          ACF1
+Training set 1.148272 119.4673 85.42147 250.8457 449.8094 0.322922 -0.0006807529
+
+
+> ARMA_fur_2=auto.arima(y1$time.series[,3]) #resíduos da série
+> arimaorder(ARMA_fur_2)
+[1] 2 0 2
+> summary(ARMA_fur_2)
+Series: y1$time.series[, 3] 
+ARIMA(2,0,2) with non-zero mean 
+
+Coefficients:
+         ar1      ar2      ma1      ma2      mean
+      1.1967  -0.2340  -0.3575  -0.2577  -54.2117
+s.e.  0.0343   0.0311   0.0334   0.0122   12.3624
+
+sigma^2 estimated as 14227:  log likelihood=-61146.57
+AIC=122305.1   AICc=122305.2   BIC=122348.3
+
+Training set error measures:
+                     ME     RMSE      MAE      MPE     MAPE      MASE         ACF1
+Training set 0.05867455 119.2486 85.18123 23.69746 254.5241 0.3509064 0.0001584529
+
+> ARMA_fur_3=auto.arima(y1$time.series[,3],stepwise=FALSE) #stepwise false da série
+> arimaorder(ARMA_fur_3)
+p d q 
+1 0 3 
+> summary(ARMA_fur_3)
+Series: y1$time.series[, 3] 
+ARIMA(1,0,3) with non-zero mean 
+
+Coefficients:
+         ar1      ma1      ma2      ma3      mean
+      0.9480  -0.1086  -0.2862  -0.0770  -54.2494
+s.e.  0.0046   0.0111   0.0110   0.0109   12.1738
+
+sigma^2 estimated as 14227:  log likelihood=-61146.38
+AIC=122304.8   AICc=122304.8   BIC=122347.9
+
+Training set error measures:
+                     ME     RMSE      MAE      MPE     MAPE      MASE         ACF1
+Training set 0.06121426 119.2463 85.18852 23.19833 254.5615 0.3509364 8.831895e-05
+_______________________________________________________________________________________
+> #hor
+> ARMA_hor_1=auto.arima(serie[,2]) #série original
+> arimaorder(ARMA_hor_1)
+[1] 3 1 1
+> summary(ARMA_hor_1)
+Series: serie[, 2] 
+ARIMA(3,1,1) 
+
+Coefficients:
+         ar1     ar2      ar3      ma1
+      0.5637  0.0948  -0.0066  -0.9780
+s.e.  0.0107  0.0117   0.0105   0.0036
+
+sigma^2 estimated as 19126:  log likelihood=-62599.74
+AIC=125209.5   AICc=125209.5   BIC=125245.4
+
+Training set error measures:
+                     ME     RMSE     MAE       MPE     MAPE      MASE        ACF1
+Training set 0.06665584 138.2609 97.8239 -807.0216 1203.962 0.4910171 0.000416033
+
+> ARMA_hor_2=auto.arima(y2$time.series[,3]) #resíduos da série
+> arimaorder(ARMA_hor_2)
+[1] 3 0 2
+> summary(ARMA_hor_2)
+Series: y2$time.series[, 3] 
+ARIMA(3,0,2) with non-zero mean 
+
+Coefficients:
+         ar1     ar2      ar3      ma1      ma2     mean
+      0.9897  0.2377  -0.2783  -0.4127  -0.3786  -22.153
+s.e.  0.1414  0.1789   0.0552   0.1427   0.1029    5.673
+
+sigma^2 estimated as 18950:  log likelihood=-62558.99
+AIC=125132   AICc=125132   BIC=125182.4
+
+Training set error measures:
+                      ME     RMSE      MAE      MPE     MAPE      MASE         ACF1
+Training set 0.006367928 137.6163 97.37272 53.31386 273.1896 0.5081827 0.0001995047
+
+> ARMA_hor_3=auto.arima(y2$time.series[,3],stepwise=FALSE) #stepwise false da série
+> arimaorder(ARMA_hor_3)
+p d q 
+3 0 2 
+> summary(ARMA_hor_3)
+Series: y2$time.series[, 3] 
+ARIMA(3,0,2) with non-zero mean 
+
+Coefficients:
+         ar1     ar2      ar3      ma1      ma2     mean
+      0.9897  0.2377  -0.2783  -0.4127  -0.3786  -22.153
+s.e.  0.1414  0.1789   0.0552   0.1427   0.1029    5.673
+
+sigma^2 estimated as 18950:  log likelihood=-62558.99
+AIC=125132   AICc=125132   BIC=125182.4
+
+Training set error measures:
+                      ME     RMSE      MAE      MPE     MAPE      MASE         ACF1
+Training set 0.006367928 137.6163 97.37272 53.31386 273.1896 0.5081827 0.0001995047
+________________________________________________________________________________________________
+> #ola
+> ARMA_ola_1=auto.arima(serie[,3]) #série original
+> arimaorder(ARMA_ola_1)
+[1] 3 0 0
+> summary(ARMA_ola_1)
+Series: serie[, 3] 
+ARIMA(3,0,0) with zero mean 
+
+Coefficients:
+         ar1      ar2    ar3
+      1.0056  -0.1882  0.129
+s.e.  0.0100   0.0141  0.010
+
+sigma^2 estimated as 3692:  log likelihood=-54495.46
+AIC=108998.9   AICc=108998.9   BIC=109027.7
+
+Training set error measures:
+                    ME     RMSE      MAE       MPE     MAPE      MASE         ACF1
+Training set 0.3214158 60.74899 42.59297 -113.0212 357.0442 0.2162213 -0.002594118
+
+> ARMA_ola_2=auto.arima(y3$time.series[,3]) #resíduos da série
+> arimaorder(ARMA_ola_2)
+[1] 3 0 0
+> summary(ARMA_ola_2)
+Series: y3$time.series[, 3] 
+ARIMA(3,0,0) with non-zero mean 
+
+Coefficients:
+         ar1      ar2     ar3      mean
+      1.0009  -0.1882  0.1236  -40.3749
+s.e.  0.0100   0.0141  0.0100    9.5662
+
+sigma^2 estimated as 3680:  log likelihood=-54479.3
+AIC=108968.6   AICc=108968.6   BIC=109004.6
+
+Training set error measures:
+                     ME     RMSE      MAE      MPE     MAPE      MASE         ACF1
+Training set 0.03491478 60.64996 42.59065 -84.3272 213.5912 0.2344583 -0.001456763
+
+> ARMA_ola_3=auto.arima(y3$time.series[,3],stepwise=FALSE) #stepwise false da série
+> arimaorder(ARMA_ola_3)
+p d q 
+3 0 0 
+> summary(ARMA_ola_3)
+Series: y3$time.series[, 3] 
+ARIMA(3,0,0) with non-zero mean 
+
+Coefficients:
+         ar1      ar2     ar3      mean
+      1.0009  -0.1882  0.1236  -40.3749
+s.e.  0.0100   0.0141  0.0100    9.5662
+
+sigma^2 estimated as 3680:  log likelihood=-54479.3
+AIC=108968.6   AICc=108968.6   BIC=109004.6
+
+Training set error measures:
+                     ME     RMSE      MAE      MPE     MAPE      MASE         ACF1
+Training set 0.03491478 60.64996 42.59065 -84.3272 213.5912 0.2344583 -0.001456763
+__________________________________________________________________________________
+> #sto
+> ARMA_sto_1=auto.arima(serie[,4]) #série original
+> arimaorder(ARMA_sto_1)
+[1] 2 0 3
+> summary(ARMA_sto_1)
+Series: serie[, 4] 
+ARIMA(2,0,3) with zero mean 
+
+Coefficients:
+         ar1      ar2      ma1      ma2     ma3
+      1.6737  -0.6869  -0.3376  -0.3720  0.1641
+s.e.  0.0466   0.0451   0.0468   0.0208  0.0111
+
+sigma^2 estimated as 1322:  log likelihood=-49429.65
+AIC=98871.29   AICc=98871.3   BIC=98914.47
+
+Training set error measures:
+                    ME     RMSE      MAE        MPE     MAPE     MASE         ACF1
+Training set 0.2630373 36.34346 26.68082 -0.2081952 115.1222 0.134778 -0.001647118
+
+> ARMA_sto_2=auto.arima(y4$time.series[,3]) #resíduos da série
+> arimaorder(ARMA_sto_2)
+[1] 4 0 3
+> summary(ARMA_sto_2)
+Series: y4$time.series[, 3] 
+ARIMA(4,0,3) with non-zero mean 
+
+Coefficients:
+         ar1      ar2     ar3     ar4      ma1      ma2     ma3      mean
+      2.0285  -1.1988  0.0413  0.1165  -0.6991  -0.3299  0.3793  -49.0044
+s.e.  0.0940   0.1406  0.0604  0.0401   0.0929   0.0419  0.0602   10.2377
+
+sigma^2 estimated as 1320:  log likelihood=-49421.17
+AIC=98860.34   AICc=98860.35   BIC=98925.1
+
+Training set error measures:
+                      ME     RMSE      MAE      MPE     MAPE      MASE          ACF1
+Training set 0.008872623 36.31255 26.68721 66.05165 139.8847 0.1488629 -0.0007555096
+
+> ARMA_sto_3=auto.arima(y4$time.series[,3],stepwise=FALSE) #stepwise false da série
+> arimaorder(ARMA_sto_3)
+p d q 
+2 0 3 
+> summary(ARMA_sto_3) #
+Series: y4$time.series[, 3] 
+ARIMA(2,0,3) with non-zero mean 
+
+Coefficients:
+         ar1      ar2      ma1      ma2     ma3      mean
+      1.7204  -0.7348  -0.3907  -0.3855  0.1693  -49.2626
+s.e.  0.0396   0.0380   0.0399   0.0188  0.0108    9.9158
+
+sigma^2 estimated as 1321:  log likelihood=-49425.36
+AIC=98864.71   AICc=98864.72   BIC=98915.09
+
+Training set error measures:
+                     ME     RMSE      MAE      MPE     MAPE     MASE          ACF1
+Training set 0.01648712 36.32799 26.70085 65.09152 138.8043 0.148939 -0.0009087943
+_____________________________________________________________________________________
+> #ged
+> ARMA_ged_1=auto.arima(serie[,5]) #série original
+> arimaorder(ARMA_ged_1)
+[1] 2 0 2
+> summary(ARMA_ged_1)
+Series: serie[, 5] 
+ARIMA(2,0,2) with zero mean 
+
+Coefficients:
+         ar1      ar2      ma1      ma2
+      1.2267  -0.2992  -0.6609  -0.0614
+s.e.  0.0700   0.0556   0.0702   0.0247
+
+sigma^2 estimated as 22618:  log likelihood=-63432.53
+AIC=126875.1   AICc=126875.1   BIC=126911
+
+Training set error measures:
+                    ME     RMSE      MAE      MPE     MAPE      MASE          ACF1
+Training set 0.4326636 150.3624 105.2357 72.45787 267.9313 0.5096227 -0.0003166904
+
+> ARMA_ged_2=auto.arima(y5$time.series[,3]) #resíduos da série
+> arimaorder(ARMA_ged_2)
+[1] 2 0 3
+> summary(ARMA_ged_2)
+Series: y5$time.series[, 3] 
+ARIMA(2,0,3) with non-zero mean 
+
+Coefficients:
+         ar1     ar2      ma1      ma2      ma3      mean
+      0.8270  0.0215  -0.2647  -0.1586  -0.0571  -19.2648
+s.e.  0.3336  0.2731   0.3335   0.0883   0.0485    5.1853
+
+sigma^2 estimated as 22546:  log likelihood=-63415.83
+AIC=126845.7   AICc=126845.7   BIC=126896
+
+Training set error measures:
+                      ME     RMSE      MAE      MPE     MAPE      MASE          ACF1
+Training set 0.006166135 150.1084 105.0858 501.9654 646.5735 0.5226234 -0.0005706992
+
+> ARMA_ged_3=auto.arima(y5$time.series[,3],stepwise=FALSE) #stepwise false da série
+> arimaorder(ARMA_ged_3)
+p d q 
+2 0 3 
+> summary(ARMA_ged_3) #
+Series: y5$time.series[, 3] 
+ARIMA(2,0,3) with non-zero mean 
+
+Coefficients:
+         ar1     ar2      ma1      ma2      ma3      mean
+      0.8270  0.0215  -0.2647  -0.1586  -0.0571  -19.2648
+s.e.  0.3336  0.2731   0.3335   0.0883   0.0485    5.1853
+
+sigma^2 estimated as 22546:  log likelihood=-63415.83
+AIC=126845.7   AICc=126845.7   BIC=126896
+
+Training set error measures:
+                      ME     RMSE      MAE      MPE     MAPE      MASE          ACF1
+Training set 0.006166135 150.1084 105.0858 501.9654 646.5735 0.5226234 -0.0005706992
+_____________________________________________________________________________________________
+> #kun
+> ARMA_kun_1=auto.arima(serie[,6]) #série original
+> arimaorder(ARMA_kun_1)
+[1] 2 0 2
+> summary(ARMA_kun_1)
+Series: serie[, 6] 
+ARIMA(2,0,2) with zero mean 
+
+Coefficients:
+         ar1      ar2      ma1      ma2
+      1.1150  -0.1615  -0.3568  -0.1494
+s.e.  0.0588   0.0539   0.0583   0.0165
+
+sigma^2 estimated as 8134:  log likelihood=-58389.81
+AIC=116789.6   AICc=116789.6   BIC=116825.6
+
+Training set error measures:
+                    ME     RMSE      MAE       MPE    MAPE      MASE          ACF1
+Training set 0.5676859 90.16805 64.59073 -4925.247 5206.85 0.3362567 -0.0001642834
+
+> ARMA_kun_2=auto.arima(y6$time.series[,3]) #resíduos da série
+> arimaorder(ARMA_kun_2)
+[1] 2 0 2
+> summary(ARMA_kun_2)
+Series: y6$time.series[, 3] 
+ARIMA(2,0,2) with non-zero mean 
+
+Coefficients:
+         ar1      ar2      ma1      ma2      mean
+      1.0583  -0.1198  -0.3042  -0.1505  -38.1043
+s.e.  0.0605   0.0542   0.0598   0.0157    8.0283
+
+sigma^2 estimated as 8104:  log likelihood=-58371.41
+AIC=116754.8   AICc=116754.8   BIC=116798
+
+Training set error measures:
+                     ME     RMSE      MAE       MPE     MAPE      MASE         ACF1
+Training set 0.02667091 90.00062 64.57263 -24.40898 216.8785 0.3574858 5.351153e-05
+
+> ARMA_kun_3=auto.arima(y6$time.series[,3],stepwise=FALSE) #stepwise false da série
+> arimaorder(ARMA_kun_3)
+p d q 
+1 0 3 
+> summary(ARMA_kun_3) #
+Series: y6$time.series[, 3] 
+ARIMA(1,0,3) with non-zero mean 
+
+Coefficients:
+         ar1      ma1      ma2      ma3      mean
+      0.9292  -0.1748  -0.1730  -0.0249  -38.1593
+s.e.  0.0053   0.0114   0.0111   0.0109    8.0241
+
+sigma^2 estimated as 8104:  log likelihood=-58371.16
+AIC=116754.3   AICc=116754.3   BIC=116797.5
+
+Training set error measures:
+                     ME     RMSE      MAE       MPE     MAPE      MASE          ACF1
+Training set 0.03285357 89.99832 64.56865 -24.64765 217.1129 0.3574637 -0.0002322885
+______________________________________________________________________________________________
+> #rat
+> ARMA_rat_1=auto.arima(serie[,7]) #série original
+> arimaorder(ARMA_rat_1)
+[1] 1 0 3
+> summary(ARMA_rat_1)
+Series: serie[, 7] 
+ARIMA(1,0,3) with zero mean 
+
+Coefficients:
+         ar1      ma1      ma2      ma3
+      0.9643  -0.1475  -0.2671  -0.0608
+s.e.  0.0034   0.0107   0.0104   0.0107
+
+sigma^2 estimated as 11701:  log likelihood=-60183.06
+AIC=120376.1   AICc=120376.1   BIC=120412.1
+
+Training set error measures:
+                    ME     RMSE      MAE      MPE     MAPE      MASE         ACF1
+Training set 0.8255017 108.1475 76.89522 -4.01932 240.7352 0.3066427 -0.001406127
+
+> ARMA_rat_2=auto.arima(y7$time.series[,3]) #resíduos da série
+> arimaorder(ARMA_rat_2)
+[1] 3 0 2
+> summary(ARMA_rat_2)
+Series: y7$time.series[, 3] 
+ARIMA(3,0,2) with non-zero mean 
+
+Coefficients:
+         ar1      ar2     ar3      ma1      ma2      mean
+      1.2143  -0.3486  0.0921  -0.4031  -0.1277  -58.6520
+s.e.  0.0548   0.0875  0.0402   0.0547   0.0498   12.0835
+
+sigma^2 estimated as 11658:  log likelihood=-60163.99
+AIC=120342   AICc=120342   BIC=120392.4
+
+Training set error measures:
+                     ME     RMSE      MAE       MPE     MAPE      MASE          ACF1
+Training set 0.04915823 107.9397 76.70419 -555.8806 851.3908 0.3362291 -0.0004327306
+
+> ARMA_rat_3=auto.arima(y7$time.series[,3],stepwise=FALSE) #stepwise false da série
+> arimaorder(ARMA_rat_3)
+p d q 
+1 0 3 
+> summary(ARMA_rat_3) #
+Series: y7$time.series[, 3] 
+ARIMA(1,0,3) with non-zero mean 
+
+Coefficients:
+         ar1      ma1      ma2      ma3      mean
+      0.9522  -0.1403  -0.2601  -0.0559  -58.8307
+s.e.  0.0041   0.0109   0.0106   0.0107   12.3502
+
+sigma^2 estimated as 11658:  log likelihood=-60164.67
+AIC=120341.3   AICc=120341.4   BIC=120384.5
+
+Training set error measures:
+                     ME     RMSE     MAE       MPE     MAPE     MASE         ACF1
+Training set 0.06676047 107.9471 76.7012 -561.8695 859.3136 0.336216 -0.001164953

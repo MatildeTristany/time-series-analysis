@@ -1,0 +1,156 @@
+> #Análise pelas diferenças
+________________________________________________________________________________________________
+> #fur
+> diffs_1=auto.arima(serie[,1],D=1,approximation=TRUE)
+> arimaorder(diffs_1)
+[1]   2   0   2   0   1   0 365
+> summary(diffs_1)
+Series: serie[, 1] 
+ARIMA(2,0,2)(0,1,0)[365] 
+
+Coefficients:
+         ar1      ar2      ma1      ma2
+      1.2572  -0.2846  -0.3988  -0.2511
+s.e.  0.0351   0.0325   0.0343   0.0126
+
+sigma^2 estimated as 28677:  log likelihood=-62212.17
+AIC=124434.3   AICc=124434.4   BIC=124470.1
+
+Training set error measures:
+                    ME     RMSE      MAE      MPE     MAPE      MASE
+Training set 0.1548861 166.1415 120.1842 129.3374 435.8944 0.4543369
+                      ACF1
+Training set -0.0004493937
+_______________________________________________________________________________________
+> #hor
+> diffs_2=auto.arima(serie[,2],D=1,approximation=TRUE)
+> arimaorder(diffs_2)
+[1]   3   0   2   0   1   0 365
+> summary(diffs_2)
+Series: serie[, 2] 
+ARIMA(3,0,2)(0,1,0)[365] 
+
+Coefficients:
+         ar1     ar2      ar3      ma1      ma2
+      1.1332  0.1612  -0.3054  -0.5422  -0.3838
+s.e.  0.1193  0.1797   0.0637   0.1216   0.1108
+
+sigma^2 estimated as 38006:  log likelihood=-63548.78
+AIC=127109.6   AICc=127109.6   BIC=127152.5
+
+Training set error measures:
+                    ME     RMSE      MAE      MPE     MAPE      MASE          ACF1
+Training set 0.4742733 191.2577 136.7859 -2374.33 3263.854 0.6865828 -0.0008101394
+__________________________________________________________________________________________
+> #ola
+> diffs_3=auto.arima(serie[,3],D=1,approximation=TRUE)
+> arimaorder(diffs_3)
+[1]   3   0   4   0   1   0 365
+> summary(diffs_3)
+Series: serie[, 3] 
+ARIMA(3,0,4)(0,1,0)[365] 
+
+Coefficients:
+         ar1     ar2     ar3     ma1     ma2      ma3      ma4
+      0.1410  0.0166  0.7167  0.8736  0.6700  -0.0937  -0.1054
+s.e.  0.0947  0.1124  0.0870  0.0952  0.0957   0.0237   0.0164
+
+sigma^2 estimated as 7432:  log likelihood=-55799.46
+AIC=111614.9   AICc=111614.9   BIC=111672.2
+
+Training set error measures:
+                     ME     RMSE      MAE      MPE     MAPE      MASE
+Training set 0.07602505 84.56918 59.80421 -356.494 903.8876 0.3035934
+                    ACF1
+Training set 0.000514001
+______________________________________________________________________________________
+> #sto
+> diffs_4=auto.arima(serie[,4],D=1,approximation=TRUE)
+> arimaorder(diffs_4)
+[1]   2   0   1   0   1   0 365
+> summary(diffs_4)
+Series: serie[, 4] 
+ARIMA(2,0,1)(0,1,0)[365] 
+
+Coefficients:
+         ar1     ar2     ma1
+      0.6802  0.2762  0.6566
+s.e.  0.0215  0.0213  0.0170
+
+sigma^2 estimated as 2706:  log likelihood=-51005.06
+AIC=102018.1   AICc=102018.1   BIC=102046.8
+
+Training set error measures:
+                     ME    RMSE      MAE       MPE     MAPE      MASE
+Training set 0.01930342 51.0433 37.42459 -10.78233 191.2771 0.1890501
+                      ACF1
+Training set -0.0007841776
+_____________________________________________________________________________________
+> #ged
+> diffs_5=auto.arima(serie[,5],D=1,approximation=TRUE)
+> arimaorder(diffs_5)
+[1]   3   0   1   0   1   0 365
+> summary(diffs_5)
+Series: serie[, 5] 
+ARIMA(3,0,1)(0,1,0)[365] 
+
+Coefficients:
+         ar1      ar2     ar3     ma1
+      1.3706  -0.4501  0.0283  -0.796
+s.e.  0.0411   0.0259  0.0131   0.040
+
+sigma^2 estimated as 45561:  log likelihood=-64410.08
+AIC=128830.2   AICc=128830.2   BIC=128865.9
+
+Training set error measures:
+                    ME     RMSE      MAE      MPE     MAPE      MASE
+Training set 0.3299537 209.4166 148.8832 20.34963 516.4526 0.7209933
+                      ACF1
+Training set -0.0001023639
+_____________________________________________________________________________________________
+> #kun
+> diffs_6=auto.arima(serie[,6],D=1,approximation=TRUE)
+> arimaorder(diffs_6)
+[1]   2   0   2   0   1   0 365
+> summary(diffs_6)
+Series: serie[, 6] 
+ARIMA(2,0,2)(0,1,0)[365] 
+
+Coefficients:
+         ar1      ar2      ma1      ma2
+      1.1774  -0.2200  -0.4163  -0.1367
+s.e.  0.0598   0.0547   0.0595   0.0171
+
+sigma^2 estimated as 16461:  log likelihood=-59576.21
+AIC=119162.4   AICc=119162.4   BIC=119198.2
+
+Training set error measures:
+                    ME     RMSE      MAE       MPE     MAPE      MASE
+Training set 0.1767593 125.8753 90.94476 -840.9811 1237.773 0.4734547
+                      ACF1
+Training set -0.0001913665
+______________________________________________________________________________________________
+> #rat
+> diffs_7=auto.arima(serie[,7],D=1,approximation=TRUE)
+> arimaorder(diffs_7)
+[1]   4   0   5   0   1   0 365
+> summary(diffs_7)
+Series: serie[, 7] 
+ARIMA(4,0,5)(0,1,0)[365] 
+
+Coefficients:
+         ar1      ar2     ar3      ar4     ma1     ma2      ma3      ma4
+      0.6904  -0.3808  0.8061  -0.1813  0.1346  0.3405  -0.4097  -0.1447
+s.e.  0.2567   0.1893  0.1209   0.2328  0.2570  0.2688   0.1519   0.1203
+          ma5
+      -0.0004
+s.e.   0.0796
+
+sigma^2 estimated as 23462:  log likelihood=-61256.63
+AIC=122533.3   AICc=122533.3   BIC=122604.9
+
+Training set error measures:
+                     ME     RMSE     MAE       MPE     MAPE      MASE
+Training set 0.05974218 150.2379 108.396 -24.11484 350.3477 0.4322616
+                      ACF1
+Training set -0.0005988686

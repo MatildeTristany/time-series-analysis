@@ -1,0 +1,22 @@
+>>>R code<<<
+
+->Slides 1
+
+51 - STL
+53 - ACF
+60 - extremogram
+72/74 - simulation AR(1), ACF
+85/87 - simulation MA(1), ACF
+118 - PACF AR(p)
+127/128/134/141 - model fitting, parameter estimation??
+152 - order selection
+156 - diagnostic checking
+174 - forecasting
+
+->Slides 2
+
+29/30 - mixed SARMA
+39/42 - ARIMA
+43 - Steps to fitting ARIMA models
+57 - forecasting
+65/66 - ARIMA and ARFIMA
